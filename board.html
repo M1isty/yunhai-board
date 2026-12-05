@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>出景看板</title>
+<link rel="apple-touch-icon" sizes="180x180" href="icons/board-180.png?v=8c8473dc">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/board-48.png?v=5d713892">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/board-192.png?v=7a6b8b31">
+<meta name="apple-mobile-web-app-title" content="出景看板">
+<meta name="description" content="全台觀景點日出日落有沒有雲海、火燒雲：攝影機實拍判定與預報對照">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=773b5a91">
+<link rel="stylesheet" href="board.css?v=62ca63e4">
+</head>
+<body>
+<main class="band">
+  <p class="note"><a href="index.html">← 出景預報</a>　<a href="ride.html">騎乘路線 →</a></p>
+  <h1>出景看板</h1>
+  <p class="sub">每天日出、日落前後，自動抓直播鏡頭的實際畫面，判斷有沒有雲海、火燒雲，再跟預報對照。</p>
+  <div class="status" id="status"><span class="dot" style="background:var(--mute)"></span>載入中…</div>
+
+  <div class="ctrl">
+    <div class="seg" role="group" aria-label="景觀">
+      <button data-k="kind" data-v="sea">雲海</button>
+      <button data-k="kind" data-v="fire">火燒雲</button>
+    </div>
+    <div class="seg" role="group" aria-label="時段">
+      <button data-k="slot" data-v="am">日出</button>
+      <button data-k="slot" data-v="pm">日落</button>
+    </div>
+  </div>
+  <div class="ctrl"><div class="seg days" role="group" aria-label="日期" id="days"></div></div>
+
+  <section id="sum" class="detail"></section>
+  <section>
+    <h2 id="listTitle" style="margin-top:22px"></h2>
+    <div id="list"></div>
+    <p class="note" id="nocam" style="margin-top:14px"></p>
+  </section>
+
+  <footer class="note" style="margin-top:24px">
+    <p>判定方式：抓直播當時的真實畫面（不是 YouTube 封面），每個時段看 3～4 格。火燒雲看天空有沒有紅橘色的雲，明顯的大約 95% 判對，淡淡的晚霞可能漏掉。雲海程式只能可靠判斷「沒有」，看起來像的先標「疑似，待確認」，看過畫面才算有。</p>
+    <p>只用看得到山谷或天空的鏡頭，畫面沒在動（維護公告、斷線）、太暗的不判定。縮圖是直播的縮時圖，所以畫質比較低。</p>
+    <p>命中：12/3 起的預報，火燒雲 ≥40%、雲海 ≥25% 算「報會出現」；之前的舊公式是 ≥55%。照片保留 14 天；影像來源 <a href="https://tw.live/" target="_blank" rel="noopener">tw.live</a>，預報資料 Open-Meteo。</p>
+    <p id="ver"></p>
+  </footer>
+</main>
+<script src="observe.js?v=d478ab05"></script>
+<script src="board.js?v=306f729d"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雲海火燒雲預報</title>
+<link rel="apple-touch-icon" sizes="180x180" href="icons/forecast-180.png?v=9e408eaa">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/forecast-48.png?v=04f32b61">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/forecast-192.png?v=358ad52d">
+<meta name="apple-mobile-web-app-title" content="雲海預報">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=773b5a91">
+</head>
+<body>
+<main class="band">
+  <h1>雲海．火燒雲 出景預報</h1>
+  <p class="sub">未來 5 天、全台 45 個觀景點的日出日落出景機率。圓越大、機率越高；點景點看細節與 Windy 雲圖。</p>
+  <div class="status"><span id="status"><span class="dot" style="background:var(--mute)"></span>載入中…</span><button class="btn ghost" id="reload" type="button">重新抓預報</button><a class="btn ghost" href="ride.html">騎乘路線</a><a class="btn ghost" href="board.html">出景看板</a></div>
+  <div class="ctrl">
+    <div class="seg days" role="group" aria-label="日期" id="days"></div>
+  </div>
+  <div class="ctrl">
+    <div class="seg" role="group" aria-label="景觀">
+      <button data-k="kind" data-v="sea">雲海</button>
+      <button data-k="kind" data-v="fire">火燒雲</button>
+    </div>
+    <div class="seg" role="group" aria-label="時段">
+      <button data-k="slot" data-v="am">早晨</button>
+      <button data-k="slot" data-v="pm">傍晚</button>
+    </div>
+    <div class="seg" role="group" aria-label="地區">
+      <button data-k="area" data-v="all">全台</button>
+      <button data-k="area" data-v="N">北</button>
+      <button data-k="area" data-v="C">中</button>
+      <button data-k="area" data-v="S">南</button>
+      <button data-k="area" data-v="E">東</button>
+      <button data-k="area" data-v="yhr">雲海人點位</button>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="map">
+      <svg id="map" viewBox="0 0 320 400" role="img" aria-label="台灣出景機率地圖"></svg>
+      <div class="legend">
+        <span><i style="background:var(--fire)"></i>≥40% 機會高</span>
+        <span><i style="background:var(--amber)"></i>25–39% 有機會</span>
+        <span><i style="background:var(--peach)"></i>12–24% 碰運氣</span>
+        <span><i style="background:var(--sand)"></i>&lt;12% 偏低</span>
+      </div>
+    </div>
+    <div>
+      <h2 id="rankTitle"></h2>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+
+  <section class="detail" id="detail"></section>
+
+  <section class="detail">
+    <h2>自己算出景機率</h2>
+    <p class="note">想用別的預報（雲海人、Windy、氣象署）交叉比對時，把數值填進來試算。</p>
+    <form id="calc">
+      <label>景點<select id="cSpot"></select></label>
+      <label>低雲量 %<input id="cLow" type="number" min="0" max="100" value="80"></label>
+      <label>中雲量 %<input id="cMid" type="number" min="0" max="100" value="40"></label>
+      <label>高雲量 %<input id="cHigh" type="number" min="0" max="100" value="30"></label>
+      <label>相對濕度 %<input id="cRh" type="number" min="0" max="100" value="88"></label>
+      <label>風速 m/s<input id="cWind" type="number" min="0" max="30" step="0.1" value="1.5"></label>
+      <label>雲頂高度 m<input id="cTop" type="number" min="0" max="4000" step="10" value="1200"></label>
+    </form>
+    <div class="res">
+      <div class="gauge"><span class="note">雲海機率</span><div class="big" id="rSea">–</div><div class="note" id="rSeaWhy"></div></div>
+      <div class="gauge"><span class="note">火燒雲機率</span><div class="big" id="rFire">–</div><div class="note" id="rFireWhy"></div></div>
+    </div>
+  </section>
+
+  <footer class="note" style="margin-top:24px">
+    <p>預報資料：Open-Meteo（ECMWF/GFS 等模式）逐時雲量、各氣壓層雲量與高度、濕度、風速。雲頂高度由 975–700 hPa 各層雲量推算；火燒雲用 4 個氣象模式的平均雲量。機率公式用 11/22～12/2 的直播畫面校準過，最高只報到 50%：報 40% 以上的火燒雲，實際約 4～5 成會出現。雲海樣本還少，先當參考。標「雲海人」的是雲海人 App 有提供機器學習預報的點位，出門前可再對照。</p>
+    <div class="links">
+      <a href="https://apps.apple.com/tw/app/id1067553390" target="_blank" rel="noopener">雲海人 App（iOS）</a>
+      <a href="https://www.windy.com/articles/43927?24.144,120.684,5,i:pressure" target="_blank" rel="noopener">Windy 文章：氣壓圖</a>
+      <a href="https://www.windy.com/?lowclouds,23.7,120.9,8" target="_blank" rel="noopener">Windy 低雲圖</a>
+      <a href="https://www.cwa.gov.tw/V8/C/W/OBS_Sat.html" target="_blank" rel="noopener">氣象署衛星雲圖</a>
+    </div>
+  </footer>
+</main>
+
+<script src="model.js?v=e3bfa0ea"></script>
+<script src="cams.js?v=0befa3be"></script>
+<script src="observe.js?v=d478ab05"></script>
+<script src="app.js?v=e37fd443"></script>
+</body>
+</html>
