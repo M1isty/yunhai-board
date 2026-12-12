@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>山海騎旅</title>
+<link rel="apple-touch-icon" sizes="180x180" href="icons/ride-180.png?v=df37b0bc">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/ride-48.png?v=6bd1b103">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/ride-192.png?v=db52d146">
+<meta name="apple-mobile-web-app-title" content="山海騎旅">
+<meta name="description" content="台灣機車路線、A→B 規劃、多日環島、經典挑戰與騎乘景點；沿線降雨與即時影像，免登入，資料存在你的瀏覽器。">
+<meta name="theme-color" content="#f4f3ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ride.css?v=c43fed28">
+</head>
+<body data-layout="small">
+<header class="top">
+  <span class="brand" data-i18n="brand">山海騎旅・台灣路線</span>
+  <button class="ib" id="btnRadar" type="button" aria-label="測速提醒">📷</button>
+  <button class="ib" id="btnLayout" type="button" aria-label="版面"></button>
+  <button class="ib" id="btnLang" type="button" aria-label="語言">EN</button>
+  <button class="ib" id="btnTheme" type="button" aria-label="深淺色"></button>
+  <a class="ib" href="board.html" data-i18n="toBoard">出景看板</a>
+</header>
+
+<div class="radar" id="radar" hidden role="status" aria-live="polite"></div>
+<main>
+  <!-- 探索 -->
+  <section class="view wrap" id="v-explore">
+    <div class="head">
+      <div><div class="eyebrow">Taiwan Rides</div><h1 data-i18n="explore">探索路線</h1></div>
+      <span class="pill" id="rainPill">…</span>
+      <button class="ib" id="btnRefresh" type="button" aria-label="重新整理天氣">⟳</button>
+    </div>
+    <div class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" data-i18n-ph="searchRoute" placeholder="搜尋路線、地名、公路或 #08"></div>
+    <div class="chips" id="routeFilters"></div>
+    <div class="chips">
+      <button class="chip big" data-go="loop" type="button" data-i18n="goLoop">⇄ 1–7 日環島</button>
+      <button class="chip big" data-go="challenge" type="button" data-i18n="goChallenge">⚑ 經典挑戰</button>
+      <button class="chip big" data-go="ab" type="button" data-i18n="goAB">⇄ 規劃自己的 A → B</button>
+    </div>
+    <div class="count" id="routeCount"></div>
+    <div class="grid" id="routeList"></div>
+  </section>
+
+  <!-- 規劃 -->
+  <section class="view wrap" id="v-plan" hidden>
+    <div class="head"><div><div class="eyebrow">Plan</div><h1 data-i18n="plan">規劃</h1></div></div>
+    <div class="panel" id="p-ab"></div>
+    <div class="panel" id="p-loop"></div>
+    <div class="panel" id="p-challenge"></div>
+  </section>
+
+  <!-- 景點 -->
+  <section class="view wrap" id="v-spots" hidden>
+    <div class="head">
+      <div><div class="eyebrow">Spots</div><h1 data-i18n="spots">騎乘景點</h1></div>
+      <span class="pill" id="spotPill">…</span>
+    </div>
+    <div class="search"><span aria-hidden="true">🔍</span><input id="sq" type="search" data-i18n-ph="searchSpot" placeholder="搜尋景點或地名"></div>
+    <div class="chips" id="spotFilters"></div>
+    <div class="count" id="spotCount"></div>
+    <div class="grid" id="spotList"></div>
+  </section>
+
+  <!-- 收藏與我的 -->
+  <section class="view wrap" id="v-fav" hidden>
+    <div class="head"><div><div class="eyebrow">Mine</div><h1 data-i18n="fav">收藏</h1></div></div>
+    <div class="panel" id="p-favs"></div>
+    <div class="panel" id="p-rides"></div>
+    <div class="panel" id="p-plans"></div>
+    <div class="panel" id="p-garage"></div>
+    <div class="panel" id="p-settings"></div>
+    <div class="panel" id="p-backup"></div>
+    <p class="note" id="about"></p>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="主選單">
+  <button class="tab" data-tab="explore" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span data-i18n="tabExplore">探索</span></button>
+  <button class="tab" data-tab="plan" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 000-6H9a3 3 0 010-6h7"/></svg></span><span data-i18n="tabPlan">規劃</span></button>
+  <button class="tab" data-tab="spots" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0114 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span data-i18n="tabSpots">景點</span></button>
+  <button class="tab" data-tab="fav" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span><span data-i18n="tabFav">收藏</span></button>
+</nav>
+
+<div class="sheet" id="sheet" hidden><div class="box" id="sheetBox" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="model.js?v=e3bfa0ea"></script>
+<script src="cams.js?v=0befa3be"></script>
+<script src="routes-data.js?v=cadab12b"></script>
+<script src="routes-qiyu.js?v=be43945f"></script>
+<script src="ride-spots.js?v=819a239c"></script>
+<script src="spot-photos.js?v=0fcc0977"></script>
+<script src="best-shots.js"></script>
+<script src="speedcams.js"></script>
+<script src="ride.js?v=113b33eb"></script>
+</body>
+</html>
